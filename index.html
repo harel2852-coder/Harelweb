@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@100;300;400;600;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d4af35",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#201d12",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Work Sans', sans-serif; overflow-x: hidden; }
+        .asymmetric-grid { display: grid; grid-template-columns: repeat(12, 11fr); gap: 2rem; }
+        .mask-gold { background: linear-gradient(to top, rgba(32, 29, 18, 0.8), transparent); }
+
+        /* אנימציות כניסה */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* עיצוב תפריט נייד */
+        #mobile-menu {
+            transition: transform 0.4s ease-in-out;
+            transform: translateX(100%);
+        }
+        #mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display transition-colors duration-300">
+
+<!-- Mobile Menu Overlay (חדש) -->
+<div id="mobile-menu" class="fixed inset-0 z-[60] bg-background-dark text-white p-10 flex flex-col gap-8 md:hidden">
+    <div class="flex justify-between items-center">
+        <h1 class="text-xl font-black tracking-tighter uppercase">Estate</h1>
+        <button onclick="toggleMenu()" class="text-primary"><span class="material-symbols-outlined text-4xl">close</span></button>
+    </div>
+    <nav class="flex flex-col gap-6 text-xl font-bold uppercase tracking-widest mt-10">
+        <a href="#" onclick="toggleMenu()">Portfolios</a>
+        <a href="#" onclick="toggleMenu()">Residences</a>
+        <a href="#" onclick="toggleMenu()">Designers</a>
+        <a href="#" onclick="toggleMenu()">Journal</a>
+    </nav>
+</div>
+
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-6 lg:px-20 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+        <div class="text-primary">
+            <span class="material-symbols-outlined text-3xl">architecture</span>
+        </div>
+        <h1 class="text-xl font-black tracking-tighter uppercase">Estate</h1>
+    </div>
+    <nav class="hidden md:flex items-center gap-10 text-xs font-bold tracking-[0.2em] uppercase">
+        <a class="hover:text-primary transition-colors" href="#">Portfolios</a>
+        <a class="hover:text-primary transition-colors" href="#">Residences</a>
+        <a class="hover:text-primary transition-colors" href="#">Designers</a>
+        <a class="hover:text-primary transition-colors" href="#">Journal</a>
+    </nav>
+    <div class="flex items-center gap-4">
+        <!-- כפתור חיפוש עם לוגיקה -->
+        <button onclick="alert('Opening Search...')" class="p-2 hover:bg-primary/10 rounded-full transition-colors">
+            <span class="material-symbols-outlined">search</span>
+        </button>
+        <!-- כפתור תפריט לנייד -->
+        <button onclick="toggleMenu()" class="md:hidden p-2 text-primary">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <button onclick="openBooking()" class="hidden sm:block bg-primary text-background-dark px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-primary/90 transition-all">
+            Book Visit
+        </button>
+    </div>
+</header>
+
+<main class="relative">
+    <!-- Hero Section -->
+    <section class="relative h-screen w-full overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAq-j2d5gBtAVNt2W2SMxZTEk_G-EtadCTf4-Iy5bhESZ-KeX8sfao_J6UPjIGeRLn2cAbxnLGgeOnIdCakzSwQq53zCEv-I8WJLQLSNWvgWmM9lWGUa93PogF08KAsJAz3RhbZ5OCYJJEFvjz2jovaHS41w-S7RR6y2tCa7XEYgWOrsunSlsTzvXQXhYMIOyOs67xNJD-prdLngdc1Xb4c0_ZS82Ix_cmooTaxB-wdWjN_BJYqQMu3fF0GSeUyCb4CMHKYH9d1EQ');">
+        </div>
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="relative h-full flex flex-col items-center justify-center px-4">
+            <div class="text-center mb-12 reveal"> <!-- הוספת אנימציה -->
+                <span class="text-primary text-sm font-bold tracking-[0.4em] uppercase mb-4 block">Collection 2024</span>
+                <h2 class="text-white text-5xl md:text-8xl font-black leading-tight tracking-tighter max-w-4xl mx-auto">
+                    Defining the <span class="italic font-light">Elegance</span> of Modern Living.
+                </h2>
+            </div>
+            <!-- Floating Search Bar -->
+            <div class="w-full max-w-4xl bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-xl p-2 rounded-lg shadow-2xl flex flex-col md:flex-row items-center gap-2 border border-primary/20 reveal" style="transition-delay: 0.2s">
+                <div class="flex-1 flex items-center px-4 w-full border-b md:border-b-0 md:border-r border-primary/10">
+                    <span class="material-symbols-outlined text-primary mr-3">location_on</span>
+                    <input id="hero-search" class="w-full bg-transparent border-none focus:ring-0 text-slate-900 dark:text-slate-100 py-4 placeholder:text-slate-400" placeholder="Where is your sanctuary?" type="text"/>
+                </div>
+                <div class="flex-1 flex items-center px-4 w-full border-b md:border-b-0 md:border-r border-primary/10">
+                    <span class="material-symbols-outlined text-primary mr-3">villa</span>
+                    <select class="w-full bg-transparent border-none focus:ring-0 text-slate-900 dark:text-slate-100 py-4 appearance-none cursor-pointer">
+                        <option>Contemporary Villas</option>
+                        <option>Historic Estates</option>
+                        <option>Urban Penthouses</option>
+                    </select>
+                </div>
+                <button onclick="handleDiscover()" class="w-full md:w-auto bg-primary text-background-dark px-10 py-4 font-bold uppercase text-xs tracking-widest hover:brightness-110 transition-all">
+                    Discover
+                </button>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50 flex flex-col items-center animate-bounce cursor-pointer" onclick="window.scrollTo(0, 800)">
+            <span class="text-[10px] tracking-[0.3em] uppercase mb-2">Scroll</span>
+            <span class="material-symbols-outlined">expand_more</span>
+        </div>
+    </section>
+
+    <!-- Featured Section -->
+    <section class="py-32 px-6 lg:px-20 max-w-[1600px] mx-auto overflow-hidden">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8 reveal">
+            <div class="max-w-xl">
+                <h3 class="text-primary font-bold tracking-[0.2em] uppercase text-xs mb-4">Curated Living</h3>
+                <p class="text-4xl md:text-6xl font-black leading-[1.1] tracking-tighter">
+                    Architectural masterpieces <span class="text-primary">handpicked</span> for the discerning eye.
+                </p>
+            </div>
+            <div class="text-right">
+                <p class="text-slate-500 dark:text-slate-400 max-w-xs text-sm leading-relaxed mb-6">
+                    We transcend traditional real estate by offering an editorial perspective on luxury environments across the globe.
+                </p>
+                <a class="inline-flex items-center gap-2 group text-xs font-bold uppercase tracking-widest" href="#">
+                    View Portfolio <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-16">
+            <!-- Large Feature Card -->
+            <div class="md:col-span-7 group cursor-pointer reveal">
+                <div class="relative overflow-hidden aspect-[4/5] md:aspect-[16/10]">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArznLo6vfTtcc21KVmf1EAIEePzk7EzP4KO4eij6WaTmMJO1e1_GdpzLYVdM6F2URjiX6XjuwOMKaa_bwm_bQ3_83NtbvHHxiLVGR5GQZUCxcsKO_U8JUSqg3_MHCyJFLE2rdLNavl-L5rINHbX8siaVaDRp2AYTCOpRI4mcQ5O8R7y93p4dasnhpMtk2byf7rvELCQVkvdgiG4f5tK8Bc-41o_Fasw-rUiyb4tiFF3uvnAqLlC2dmue51k5OuAckqOUy8lptoVA"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-10">
+                        <span class="text-primary text-xs font-bold uppercase tracking-widest mb-2">Bel Air, CA</span>
+                        <h4 class="text-white text-3xl font-bold">The Obsidian Monolith</h4>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-between items-start">
+                    <div>
+                        <h4 class="text-2xl font-black tracking-tight">The Obsidian Monolith</h4>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm italic">Designed by Aalto &amp; Partners</p>
+                    </div>
+                    <span class="text-primary font-bold text-lg">$24,500,000</span>
+                </div>
+            </div>
+
+            <!-- Secondary Card -->
+            <div class="md:col-span-5 md:mt-32 group cursor-pointer reveal" style="transition-delay: 0.2s">
+                <div class="relative overflow-hidden aspect-[3/4]">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCIXt2nOeysd0f0mgUE4ulmk2FBUQWjrPXIpvOtE-BOOp3sqnO1YZ7LuqPjtmYR_x4X31op84zjYrLhxac3AsI4GTYHLRw0nWX2SHnJOdCub-gG9ccLJTLnG9N8jgpMn5P43ZRCiw1Vm3PkcWNQr0CczDEIc5TRxH8nHjwCxL1bTlqW9W7XqoIpa9RqkAIcvEyfe7WCK7G-jtTg4PSJT-wTXD9cItXHZupH_NzrvDSsX0EKsqfmheK-eThHCoukpZHfjLOgw-dUQ"/>
+                </div>
+                <div class="mt-6">
+                    <span class="text-primary text-xs font-bold uppercase tracking-widest block mb-2">Aspen, CO</span>
+                    <h4 class="text-2xl font-black tracking-tight mb-2">Whiteout Chalet</h4>
+                    <div class="flex gap-4 text-xs font-bold uppercase tracking-widest text-slate-400">
+                        <span>6 Beds</span><span>•</span><span>8,400 Sq Ft</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overlapping Element -->
+            <div class="md:col-span-4 md:-mt-20 z-10 hidden lg:block reveal">
+                <div class="bg-primary/10 backdrop-blur-sm p-12 border-l-4 border-primary">
+                    <span class="material-symbols-outlined text-primary text-4xl mb-6">format_quote</span>
+                    <p class="text-xl font-light italic leading-relaxed text-slate-700 dark:text-slate-300">
+                        "Architecture is the learned game, correct and magnificent, of forms assembled in the light."
+                    </p>
+                    <p class="mt-6 text-xs font-bold uppercase tracking-widest text-primary">— Le Corbusier</p>
+                </div>
+            </div>
+
+            <!-- Third Card -->
+            <div class="md:col-span-8 group cursor-pointer relative lg:-mt-10 reveal">
+                <div class="relative overflow-hidden aspect-[16/9]">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCusswQjTOfsnT2uIisRVX3P4yLC7_OeHp5TJyI12CrNgpcLglO2LTNg8gB4V7tMg2nR3djX8igcB4ouxL0Qq-OBjWmPrmmTuGTz8gQ5dHA34M_ODXeCeZzZlpGDBOXGkvWmGTDX5KIXHMN_dfZDGlfJpsaPaOhQ3X3j1SkYl4v3tXu6lEFYCBZ-KhN4KHg0xA84ZB3_-jg11WelWI9_80N2I3Ve5PI2vFjbZ8hDmOS8slBTReTqosfy2kfYOqApVAfGS78YqaaQ"/>
+                </div>
+                <div class="mt-6 flex justify-between items-end">
+                    <div>
+                        <span class="text-primary text-xs font-bold uppercase tracking-widest block mb-2">Mykonos, GR</span>
+                        <h4 class="text-3xl font-black tracking-tight">Villa Azure</h4>
+                    </div>
+                    <button class="border border-primary/30 px-6 py-2 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-primary hover:text-background-dark transition-all">
+                        Full Details
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="bg-background-dark dark:bg-black text-white py-24 px-6 lg:px-20 relative overflow-hidden reveal">
+        <div class="absolute right-0 top-0 opacity-10 pointer-events-none">
+            <span class="text-[300px] font-black tracking-tighter leading-none select-none">ESTATE</span>
+        </div>
+        <div class="relative z-10 max-w-4xl">
+            <h2 class="text-4xl md:text-6xl font-black tracking-tighter mb-8">Join the <span class="text-primary italic font-light">Inner Circle</span>.</h2>
+            <p class="text-slate-400 text-lg mb-12 max-w-2xl">
+                Subscribe to receive private listings, architectural trend reports, and exclusive access to off-market properties worldwide.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 max-w-xl">
+                <input id="newsletter-email" class="flex-1 bg-white/5 border-white/10 text-white placeholder:text-slate-500 focus:ring-primary focus:border-primary py-4 px-6" placeholder="Your email address" type="email"/>
+                <button onclick="handleSubscribe()" class="bg-primary text-background-dark px-10 py-4 font-bold uppercase text-xs tracking-widest hover:brightness-110 transition-all">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="bg-background-light dark:bg-background-dark py-20 px-6 lg:px-20 border-t border-primary/10">
+    <!-- תוכן הפוטר נשאר זהה לקוד שלך -->
+    <div class="flex flex-col md:flex-row justify-between items-start gap-12">
+        <div>
+            <div class="flex items-center gap-3 mb-8">
+                <div class="text-primary"><span class="material-symbols-outlined text-4xl">architecture</span></div>
+                <h1 class="text-2xl font-black tracking-tighter uppercase">Estate</h1>
+            </div>
+            <div class="flex gap-6">
+                <a class="text-slate-400 hover:text-primary" href="#"><span class="material-symbols-outlined">public</span></a>
+                <a class="text-slate-400 hover:text-primary" href="#"><span class="material-symbols-outlined">camera_enhance</span></a>
+                <a class="text-slate-400 hover:text-primary" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-12 lg:gap-24">
+            <div class="flex flex-col gap-4">
+                <h5 class="text-primary text-[10px] font-bold uppercase tracking-[0.3em] mb-2">Company</h5>
+                <a class="text-sm hover:text-primary" href="#">Our Story</a>
+                <a class="text-sm hover:text-primary" href="#">Global Reach</a>
+            </div>
+            <div class="flex flex-col gap-4">
+                <h5 class="text-primary text-[10px] font-bold uppercase tracking-[0.3em] mb-2">Services</h5>
+                <a class="text-sm hover:text-primary" href="#">Private Sales</a>
+                <a class="text-sm hover:text-primary" href="#">Management</a>
+            </div>
+            <div class="flex flex-col gap-4">
+                <h5 class="text-primary text-[10px] font-bold uppercase tracking-[0.3em] mb-2">Legal</h5>
+                <a class="text-sm hover:text-primary" href="#">Privacy Policy</a>
+                <a class="text-sm hover:text-primary" href="#">Terms</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // 1. לוגיקת תפריט נייד
+    function toggleMenu() {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.toggle('open');
+    }
+
+    // 2. אנימציות כניסה בגלילה (Scroll Reveal)
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 3. לוגיקה לכפתורים
+    function handleDiscover() {
+        const location = document.getElementById('hero-search').value;
+        if(location) {
+            alert('Searching for luxury residences in ' + location + '...');
+        } else {
+            alert('Please enter a location.');
+        }
+    }
+
+    function handleSubscribe() {
+        const email = document.getElementById('newsletter-email').value;
+        if(email && email.includes('@')) {
+            alert('Thank you! You have been added to our inner circle.');
+        } else {
+            alert('Please enter a valid email address.');
+        }
+    }
+
+    function openBooking() {
+        alert('Our concierge will contact you shortly to schedule your private tour.');
+    }
+</script>
+
+</body>
+</html>
